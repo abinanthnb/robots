@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Anti-Gravity Core{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-light fw-bold">System Overview</h2>
+        <hr class="border-secondary">
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card h-100 border-primary border-start border-5">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">Total Devices</h6>
+                <h2 class="display-4 fw-bold text-primary">{{ total_devices }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card h-100 border-success border-start border-5">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">Active Simulations</h6>
+                <h2 class="display-4 fw-bold text-success">{{ active_simulations }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 border-info border-start border-5">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">Completed Sims</h6>
+                <h2 class="display-4 fw-bold text-info">{{ completed_simulations }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 border-warning border-start border-5">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase fw-bold mb-2">Avg Lift Force (N)</h6>
+                <h2 class="display-4 fw-bold text-warning">{{ avg_lift_force }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12 text-center">
+         <a href="{% url 'simulation_create' %}" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow">
+             <i class="bi bi-play-circle me-2"></i> Start New Simulation
+         </a>
+    </div>
+</div>
+{% endblock %}

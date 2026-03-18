@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Devices - Anti-Gravity Core{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-light fw-bold">Device Management</h2>
+    <a href="{% url 'device_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add New Device
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+                <thead class="border-bottom border-secondary">
+                    <tr>
+                        <th>Device ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Power (%)</th>
+                        <th>Field Strength</th>
+                        <th>Temp (°C)</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for device in devices %}
+                    <tr>
+                        <td class="align-middle fw-bold font-monospace">{{ device.device_id }}</td>
+                        <td class="align-middle">{{ device.name }}</td>
+                        <td class="align-middle">
+                            <span class="badge rounded-pill status-badge
+                                {% if device.status == 'Active' %}bg-success
+                                {% elif device.status == 'Idle' %}bg-secondary
+                                {% else %}bg-warning text-dark{% endif %}">
+                                {{ device.status }}
+                            </span>
+                        </td>
+                        <td class="align-middle">
+                            <div class="d-flex align-items-center">
+                                <span class="me-2">{{ device.power_level }}%</span>
+                                <div class="progress flex-grow-1" style="height: 5px;">
+                                    <div class="progress-bar {% if device.power_level < 20 %}bg-danger{% else %}bg-info{% endif %}" 
+                                         role="progressbar" style="width: {{ device.power_level }}%;" 
+                                         aria-valuenow="{{ device.power_level }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="align-middle">{{ device.field_strength }}</td>
+                        <td class="align-middle">{{ device.temperature }}</td>
+                        <td class="align-middle text-end">
+                            <div class="btn-group">
+                                <a href="{% url 'device_update' device.pk %}" class="btn btn-sm btn-outline-light" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'device_delete' device.pk %}" class="btn btn-sm btn-outline-danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">No devices found. Add one to start.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
